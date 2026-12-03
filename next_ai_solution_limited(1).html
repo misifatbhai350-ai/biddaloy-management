@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next AI Solution Limited | নেক্সট এআই সলিউশন লিমিটেড</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Hind Siliguri / Noto Sans Bengali & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Bengali"', '"Inter"', 'sans-serif'],
+                        en: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#04091a',
+                            900: '#081229',
+                            800: '#0f1d3d',
+                            700: '#172a54',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
+            background-color: #04091a;
+            color: #f8fafc;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Tech Grid Background */
+        .tech-grid-bg {
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 80% 30%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(15, 29, 61, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.16);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.45);
+            box-shadow: 0 12px 30px -10px rgba(14, 165, 233, 0.25);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #04091a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e3a8a;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="tech-grid-bg min-h-screen flex flex-col justify-between">
+
+    <!-- Custom Toast Notification -->
+    <div id="toast-box" class="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 transition-all duration-300 opacity-0 pointer-events-none w-max max-w-[92vw]">
+        <div class="bg-emerald-950/95 text-white px-5 py-3 rounded-full shadow-2xl flex items-center gap-2.5 text-sm font-semibold border border-emerald-400 backdrop-blur-md">
+            <i class="fas fa-check-circle text-emerald-400 text-base"></i>
+            <span id="toast-text">সম্পন্ন হয়েছে!</span>
+        </div>
+    </div>
+
+    <!-- Product / Service Detail Modal -->
+    <div id="detail-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-navy-900 border border-sky-500/30 rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
+            <button type="button" id="close-detail-modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-navy-800 hover:bg-navy-700 text-slate-300 flex items-center justify-center transition cursor-pointer">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modal-icon-box" class="w-14 h-14 rounded-2xl bg-sky-500/20 border border-sky-400/40 text-sky-400 flex items-center justify-center text-2xl mb-4">
+                <i class="fas fa-robot"></i>
+            </div>
+            <h3 id="modal-title" class="text-xl font-bold text-white mb-1">প্রোডাক্ট শিরোনাম</h3>
+            <p id="modal-subtitle" class="text-xs font-en text-sky-400 font-semibold mb-3">Product Subtitle</p>
+            <p id="modal-desc" class="text-sm text-slate-300 leading-relaxed mb-4">বিস্তারিত বিবরণ এখানে দেখাবে।</p>
+            <ul id="modal-features" class="space-y-2 text-xs text-slate-200 bg-navy-950/70 p-3.5 rounded-2xl border border-slate-800 mb-5"></ul>
+            <a id="modal-wa-link" href="https://wa.me/8801356520783" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-bold rounded-2xl shadow-lg flex items-center justify-center gap-2 transition">
+                <i class="fab fa-whatsapp text-lg"></i>
+                <span>WhatsApp-এ বিস্তারিত জানুন ও অর্ডার করুন</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- ==================== STICKY APP-STYLE HEADER ==================== -->
+    <header class="sticky top-0 z-40 bg-navy-950/85 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-3.5 sm:px-6 py-3 flex items-center justify-between gap-2">
+            <!-- Brand Logo & Name -->
+            <a href="#top" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-sky-500 to-emerald-500 p-0.5 shadow-lg shadow-sky-500/20 shrink-0">
+                    <div class="w-full h-full bg-navy-950 rounded-[14px] flex items-center justify-center text-sky-400 font-en font-extrabold text-lg">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-en font-extrabold text-sm sm:text-lg text-white tracking-tight leading-none">Next AI Solution</span>
+                        <span class="hidden sm:inline-block text-[10px] font-en font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30 px-2 py-0.5 rounded-full">LTD</span>
+                    </div>
+                    <p class="text-[11px] sm:text-xs text-slate-400 font-medium leading-tight mt-0.5">নেক্সট এআই সলিউশন লিমিটেড</p>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-300">
+                <a href="#services" class="hover:text-sky-400 transition">সার্ভিসসমূহ</a>
+                <a href="#products" class="hover:text-sky-400 transition">আমাদের প্রোডাক্ট</a>
+                <a href="#packages" class="hover:text-sky-400 transition">প্যাকেজসমূহ</a>
+                <a href="#calculator" class="hover:text-sky-400 transition">কাস্টম কোটেশন</a>
+                <a href="#contact" class="hover:text-sky-400 transition">যোগাযোগ</a>
+            </nav>
+
+            <!-- Header Direct Actions -->
+            <div class="flex items-center gap-2">
+                <a href="#calculator" class="hidden sm:inline-flex items-center gap-1.5 bg-navy-800 hover:bg-navy-700 text-sky-300 border border-sky-500/30 text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+                    <i class="fas fa-calculator"></i>
+                    <span>হিসাব করুন</span>
+                </a>
+                <a href="https://wa.me/8801356520783?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20Next%20AI%20Solution%20Limited%20%E0%A6%A5%E0%A7%87%E0%A6%95%E0%A7%87%20%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AD%E0%A6%BF%E0%A6%B8%20%E0%A6%A8%E0%A6%BF%E0%A6%A4%E0%A7%87%20%E0%A6%86%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%B9%E0%A7%80%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white text-xs sm:text-sm font-bold px-3.5 sm:px-4 py-2.5 rounded-xl shadow-lg shadow-emerald-600/20 flex items-center gap-1.5 transition active:scale-95">
+                    <i class="fab fa-whatsapp text-base"></i>
+                    <span>WhatsApp</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Mobile App-Style Quick Jump Bar (bKash/Nagad Clean Grid Feel) -->
+        <div class="md:hidden grid grid-cols-4 border-t border-slate-800/80 bg-navy-900/90 text-center">
+            <a href="#services" class="py-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-slate-300 hover:text-sky-400 active:bg-navy-800">
+                <i class="fas fa-grid-2 text-sky-400 text-xs"></i>
+                <span>সার্ভিস</span>
+            </a>
+            <a href="#products" class="py-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-slate-300 hover:text-sky-400 active:bg-navy-800">
+                <i class="fas fa-rocket text-emerald-400 text-xs"></i>
+                <span>প্রোডাক্ট</span>
+            </a>
+            <a href="#packages" class="py-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-slate-300 hover:text-sky-400 active:bg-navy-800">
+                <i class="fas fa-tags text-amber-400 text-xs"></i>
+                <span>প্যাকেজ</span>
+            </a>
+            <a href="#calculator" class="py-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-slate-300 hover:text-sky-400 active:bg-navy-800">
+                <i class="fas fa-calculator text-purple-400 text-xs"></i>
+                <span>কোটেশন</span>
+            </a>
+        </div>
+    </header>
+
+    <main id="top" class="flex-grow">
+
+        <!-- ==================== 1. HERO SECTION ==================== -->
+        <section class="relative pt-8 pb-12 sm:pt-14 sm:pb-20 px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Hero Left Content -->
+                    <div class="lg:col-span-7 text-center lg:text-left space-y-5">
+                        <div class="inline-flex items-center gap-2 bg-sky-500/10 border border-sky-400/30 text-sky-300 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span>AI Automation • Software • Digital Agency</span>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-white leading-[1.22] tracking-tight">
+                            আপনার ব্যবসাকে <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400">আধুনিক প্রযুক্তিতে</span> রূপান্তর করুন
+                        </h1>
+
+                        <p class="font-en text-sm sm:text-base font-semibold text-sky-300/90">
+                            Transform Your Business with Modern AI &amp; Digital Technology
+                        </p>
+
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            <strong class="text-white">Next AI Solution Limited (নেক্সট এআই সলিউশন লিমিটেড)</strong>-এর মাধ্যমে আপনার ব্যবসা, মাদ্রাসা বা প্রতিষ্ঠানের জন্য তৈরি করুন স্মার্ট AI এজেন্ট, কাস্টম ওয়েবসাইট, ম্যানেজমেন্ট সফটওয়্যার এবং প্রফেশনাল AI ভিডিও কনটেন্ট।
+                        </p>
+
+                        <!-- Founder Badge -->
+                        <div class="inline-flex items-center gap-3 bg-navy-900/90 border border-slate-700/80 px-4 py-2.5 rounded-2xl">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-navy-950 font-en font-extrabold flex items-center justify-center text-sm shrink-0">
+                                HM
+                            </div>
+                            <div class="text-left">
+                                <span class="block text-[11px] text-slate-400">Founder &amp; Director</span>
+                                <span class="font-en font-bold text-sm text-white">H.M Nazimul Islam</span>
+                            </div>
+                        </div>
+
+                        <!-- Primary Hero CTAs -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+                            <a href="https://wa.me/8801356520783?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20Next%20AI%20Solution%20Limited%20%E0%A6%A5%E0%A7%87%E0%A6%95%E0%A7%87%20%E0%A6%AA%E0%A6%B0%E0%A6%BE%E0%A6%AE%E0%A6%B0%E0%A7%8D%E0%A6%B6%20%E0%A6%93%20%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-bold py-3.5 px-7 rounded-2xl shadow-xl shadow-emerald-600/25 flex items-center justify-center gap-2.5 transition active:scale-95">
+                                <i class="fab fa-whatsapp text-xl"></i>
+                                <span>WhatsApp-এ সরাসরি কথা বলুন</span>
+                            </a>
+                            <a href="#packages" class="w-full sm:w-auto bg-navy-800 hover:bg-navy-700 text-white border border-sky-400/30 font-bold py-3.5 px-7 rounded-2xl flex items-center justify-center gap-2 transition active:scale-95">
+                                <i class="fas fa-layer-group text-sky-400"></i>
+                                <span>প্যাকেজসমূহ দেখুন</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Hero Right: Mobile-First Interactive App Launcher Grid -->
+                    <div class="lg:col-span-5">
+                        <div class="glass-card rounded-3xl p-5 sm:p-6 shadow-2xl">
+                            <div class="flex items-center justify-between border-b border-slate-700/70 pb-3.5 mb-4">
+                                <div>
+                                    <span class="text-xs font-bold text-sky-400 block">কুইক সার্ভিস মেনু</span>
+                                    <h2 class="text-base font-bold text-white">এক ক্লিকে প্রয়োজনীয় সেবা বেছে নিন</h2>
+                                </div>
+                                <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold px-2.5 py-1 rounded-full">
+                                    ২৪/৭ সাপোর্ট
+                                </span>
+                            </div>
+
+                            <!-- 6 Icon App Grid (bKash/Nagad style clean mobile grid) -->
+                            <div class="grid grid-cols-3 gap-2.5 sm:gap-3 text-center">
+                                <a href="#services" class="bg-navy-950/80 hover:bg-navy-800 border border-slate-800 hover:border-sky-400/50 p-3 rounded-2xl flex flex-col items-center justify-center gap-2 transition group">
+                                    <div class="w-11 h-11 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-lg group-hover:scale-110 transition">
+                                        <i class="fas fa-robot"></i>
+                                    </div>
+                                    <span class="text-xs font-bold text-slate-200 leading-tight">AI এজেন্ট</span>
+                                </a>
+
+                                <a href="#services" class="bg-navy-950/80 hover:bg-navy-800 border border-slate-800 hover:border-emerald-400/50 p-3 rounded-2xl flex flex-col items-center justify-center gap-2 transition group">
+                                    <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-lg group-hover:scale-110 transition">
+                                        <i class="fas fa-laptop-code"></i>
+                                    </div>
+                                    <span class="text-xs font-bold text-slate-200 leading-tight">ওয়েব ও সফটওয়্যার</span>
+                                </a>
+
+                                <a href="#services" class="bg-navy-950/80 hover:bg-navy-800 border border-slate-800 hover:border-purple-400/50 p-3 rounded-2xl flex flex-col items-center justify-center gap-2 transition group">
+                                    <div class="w-11 h-11 rounded-2xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-lg group-hover:scale-110 transition">
+                                        <i class="fas fa-film"></i>
+                                    </div>
+                                    <span class="text-xs font-bold text-slate-200 leading-tight">AI ভিডিও</span>
+                                </a>
+
+                                <a href="#services" class="bg-navy-950/80 hover:bg-navy-800 border border-slate-800 hover:border-pink-400/50 p-3 rounded-2xl flex flex-col items-center justify-center gap-2 transition group">
+                                    <div class="w-11 h-11 rounded-2xl bg-pink-500/15 text-pink-400 flex items-center justify-center text-lg group-hover:scale-110 transition">
+                                        <i class="fas fa-palette"></i>
+                                    </div>
+                                    <span class="text-xs font-bold text-slate-200 leading-tight">গ্রাফিক্স ডিজাইন</span>
+                                </a>
+
+                                <a href="#services" class="bg-navy-950/80 hover:bg-navy-800 border border-slate-800 hover:border-amber-400/50 p-3 rounded-2xl flex flex-col items-center justify-center gap-2 transition group">
+                                    <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-lg group-hover:scale-110 transition">
+                                        <i class="fas fa-bullhorn"></i>
+                                    </div>
+                                    <span class="text-xs font-bold text-slate-200 leading-tight">মার্কেটিং</span>
+                                </a>
+
+                                <a href="#services" class="bg-navy-950/80 hover:bg-navy-800 border border-slate-800 hover:border-cyan-400/50 p-3 rounded-2xl flex flex-col items-center justify-center gap-2 transition group">
+                                    <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-lg group-hover:scale-110 transition">
+                                        <i class="fas fa-graduation-cap"></i>
+                                    </div>
+                                    <span class="text-xs font-bold text-slate-200 leading-tight">AI ট্রেনিং</span>
+                                </a>
+                            </div>
+
+                            <!-- Instant Hotline Bar -->
+                            <div class="mt-4 pt-3.5 border-t border-slate-700/70 flex items-center justify-between gap-2 bg-navy-950/60 p-3 rounded-2xl">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                                        <i class="fas fa-phone-volume"></i>
+                                    </div>
+                                    <div>
+                                        <span class="block text-[10px] text-slate-400">সরাসরি হটলাইন ও WhatsApp</span>
+                                        <span class="font-en font-bold text-sm text-white">01356-520783</span>
+                                    </div>
+                                </div>
+                                <button type="button" class="copy-phone-btn bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/30 text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">
+                                    <i class="fas fa-copy mr-1"></i> কপি
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. CORE SERVICES GRID ==================== -->
+        <section id="services" class="py-12 sm:py-16 px-4 border-t border-slate-800/70 bg-navy-900/35">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <span class="text-xs font-en font-bold uppercase tracking-wider text-sky-400 bg-sky-500/10 border border-sky-500/20 px-3 py-1 rounded-full">Our Core Services</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-3">আমাদের প্রধান সেবাসমূহ</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-2">আধুনিক কৃত্রিম বুদ্ধিমত্তা (AI) ও সফটওয়্যার প্রযুক্তির মাধ্যমে আপনার ব্যবসাকে এগিয়ে নিতে আমাদের বিশেষায়িত সার্ভিসসমূহ</p>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
+                    <button type="button" data-filter="all" class="service-filter-btn bg-sky-500 text-navy-950 font-bold text-xs sm:text-sm px-4 py-2 rounded-full transition cursor-pointer">সব সার্ভিস (৬)</button>
+                    <button type="button" data-filter="ai" class="service-filter-btn bg-navy-800 hover:bg-navy-700 text-slate-300 border border-slate-700 font-bold text-xs sm:text-sm px-4 py-2 rounded-full transition cursor-pointer">AI ও অটোমেশন</button>
+                    <button type="button" data-filter="dev" class="service-filter-btn bg-navy-800 hover:bg-navy-700 text-slate-300 border border-slate-700 font-bold text-xs sm:text-sm px-4 py-2 rounded-full transition cursor-pointer">সফটওয়্যার ও ওয়েব</button>
+                    <button type="button" data-filter="media" class="service-filter-btn bg-navy-800 hover:bg-navy-700 text-slate-300 border border-slate-700 font-bold text-xs sm:text-sm px-4 py-2 rounded-full transition cursor-pointer">ভিডিও ও ডিজাইন</button>
+                </div>
+
+                <!-- 6 Core Service Cards -->
+                <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                    
+                    <!-- Service 1 -->
+                    <div data-cat="ai" class="service-card glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 text-sky-400 flex items-center justify-center text-xl">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <span class="text-[11px] font-en font-bold text-sky-300 bg-sky-500/10 px-2.5 py-1 rounded-full">AI Automation</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white leading-snug">AI সলিউশন ও বিজনেস অটোমেশন</h3>
+                            <p class="font-en text-xs font-semibold text-sky-400 mt-0.5 mb-3">AI Solutions &amp; Business Automation</p>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                                ২৪ ঘণ্টা কাস্টমার সাপোর্ট ও সেলস বৃদ্ধির জন্য WhatsApp Auto-Reply, Facebook Auto-Posting এবং স্মার্ট E-commerce AI Agents সেটআপ।
+                            </p>
+                        </div>
+                        <a href="https://wa.me/8801356520783?text=AI%20Solutions%20%26%20Business%20Automation%20%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AD%E0%A6%BF%E0%A6%B8%E0%A6%9F%E0%A6%BF%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 bg-navy-950/90 hover:bg-sky-500 hover:text-navy-950 text-sky-300 border border-sky-500/30 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
+                            <span>অর্ডার / বিস্তারিত জানুন</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div data-cat="dev" class="service-card glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-400 flex items-center justify-center text-xl">
+                                    <i class="fas fa-laptop-code"></i>
+                                </div>
+                                <span class="text-[11px] font-en font-bold text-emerald-300 bg-emerald-500/10 px-2.5 py-1 rounded-full">Web &amp; Software</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white leading-snug">ওয়েবসাইট ও সফটওয়্যার ডেভেলপমেন্ট</h3>
+                            <p class="font-en text-xs font-semibold text-emerald-400 mt-0.5 mb-3">Website &amp; Software Development</p>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                                স্কুল ও মাদ্রাসা ম্যানেজমেন্ট সফটওয়্যার, রেজাল্ট শীট সিস্টেম, কাস্টম ওয়েব অ্যাপ্লিকেশন এবং আধুনিক ই-কমার্স ওয়েবসাইট তৈরি।
+                            </p>
+                        </div>
+                        <a href="https://wa.me/8801356520783?text=Website%20%26%20Software%20Development%20%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AD%E0%A6%BF%E0%A6%B8%E0%A6%9F%E0%A6%BF%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 bg-navy-950/90 hover:bg-emerald-500 hover:text-navy-950 text-emerald-300 border border-emerald-500/30 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
+                            <span>অর্ডার / বিস্তারিত জানুন</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div data-cat="media" class="service-card glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-400/30 text-purple-400 flex items-center justify-center text-xl">
+                                    <i class="fas fa-video"></i>
+                                </div>
+                                <span class="text-[11px] font-en font-bold text-purple-300 bg-purple-500/10 px-2.5 py-1 rounded-full">AI Media</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white leading-snug">AI ভিডিও ও অডিও প্রোডাকশন</h3>
+                            <p class="font-en text-xs font-semibold text-purple-400 mt-0.5 mb-3">AI Video &amp; Audio Production</p>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                                ব্যবসার প্রমোশনাল বিজ্ঞাপন ভিডিও, AI স্পোকসপারসন/প্রেজেন্টার অ্যাডস, মোশন গ্রাফিক্স এবং প্রফেশনাল বাংলা-ইংরেজি ভয়েসওভার।
+                            </p>
+                        </div>
+                        <a href="https://wa.me/8801356520783?text=AI%20Video%20%26%20Audio%20Production%20%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AD%E0%A6%BF%E0%A6%B8%E0%A6%9F%E0%A6%BF%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 bg-navy-950/90 hover:bg-purple-500 hover:text-white text-purple-300 border border-purple-500/30 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
+                            <span>অর্ডার / বিস্তারিত জানুন</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div data-cat="media" class="service-card glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 rounded-2xl bg-pink-500/15 border border-pink-400/30 text-pink-400 flex items-center justify-center text-xl">
+                                    <i class="fas fa-pen-nib"></i>
+                                </div>
+                                <span class="text-[11px] font-en font-bold text-pink-300 bg-pink-500/10 px-2.5 py-1 rounded-full">Branding</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white leading-snug">গ্রাফিক ডিজাইন ও ব্র্যান্ডিং</h3>
+                            <p class="font-en text-xs font-semibold text-pink-400 mt-0.5 mb-3">Graphic Design &amp; Branding</p>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                                আকর্ষণীয় ব্র্যান্ড লোগো, হাই-সিটিআর ইউটিউব থাম্বনেইল, ফেসবুক কভার ব্যানার, প্রোডাক্ট পোস্টার এবং সোশ্যাল মিডিয়া ডিজাইন।
+                            </p>
+                        </div>
+                        <a href="https://wa.me/8801356520783?text=Graphic%20Design%20%26%20Branding%20%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AD%E0%A6%BF%E0%A6%B8%E0%A6%9F%E0%A6%BF%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 bg-navy-950/90 hover:bg-pink-500 hover:text-white text-pink-300 border border-pink-500/30 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
+                            <span>অর্ডার / বিস্তারিত জানুন</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <!-- Service 5 -->
+                    <div data-cat="ai" class="service-card glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/30 text-amber-400 flex items-center justify-center text-xl">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <span class="text-[11px] font-en font-bold text-amber-300 bg-amber-500/10 px-2.5 py-1 rounded-full">Marketing</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white leading-snug">ডিজিটাল মার্কেটিং ও পেজ ম্যানেজমেন্ট</h3>
+                            <p class="font-en text-xs font-semibold text-amber-400 mt-0.5 mb-3">Digital Marketing &amp; Social Media Management</p>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                                টার্গেটেড ফেসবুক ও ইউটিউব অ্যাড ক্যাম্পেইন, ব্র্যান্ড গ্রোথ স্ট্র্যাটেজি এবং সম্পূর্ণ সোশ্যাল মিডিয়া পেজ ম্যানেজমেন্ট সেবা।
+                            </p>
+                        </div>
+                        <a href="https://wa.me/8801356520783?text=Digital%20Marketing%20%26%20Social%20Media%20Management%20%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AD%E0%A6%BF%E0%A6%B8%E0%A6%9F%E0%A6%BF%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 bg-navy-950/90 hover:bg-amber-500 hover:text-navy-950 text-amber-300 border border-amber-500/30 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
+                            <span>অর্ডার / বিস্তারিত জানুন</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <!-- Service 6 -->
+                    <div data-cat="dev" class="service-card glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 text-cyan-400 flex items-center justify-center text-xl">
+                                    <i class="fas fa-chalkboard-user"></i>
+                                </div>
+                                <span class="text-[11px] font-en font-bold text-cyan-300 bg-cyan-500/10 px-2.5 py-1 rounded-full">AI Academy</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white leading-snug">AI ট্রেনিং ও প্রফেশনাল কোর্স</h3>
+                            <p class="font-en text-xs font-semibold text-cyan-400 mt-0.5 mb-3">AI Training &amp; Courses</p>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                                আধুনিক AI টুলস ব্যবহার, প্রম্পট ইঞ্জিনিয়ারিং (Prompt Engineering) এবং AI দিয়ে ফ্রিল্যান্সিং ও ব্যবসা পরিচালনার হাতে-কলমে প্রশিক্ষণ।
+                            </p>
+                        </div>
+                        <a href="https://wa.me/8801356520783?text=AI%20Training%20%26%20Courses%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 bg-navy-950/90 hover:bg-cyan-500 hover:text-navy-950 text-cyan-300 border border-cyan-500/30 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
+                            <span>কোর্সে ভর্তি / বিস্তারিত</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. FEATURED PRODUCTS / PORTFOLIO ==================== -->
+        <section id="products" class="py-12 sm:py-16 px-4 border-t border-slate-800/70">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-en font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full">Featured Solutions</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-3">আমাদের উদ্ভাবিত প্রোডাক্ট ও সফটওয়্যার</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-2">বাংলাদেশের শিক্ষার্থী, শিক্ষক এবং ব্যবসায়ীদের দৈনন্দিন কাজ সহজ করতে আমাদের তৈরি জনপ্রিয় সলিউশনসমূহ</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    
+                    <!-- Product 1 -->
+                    <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-start gap-4 transition">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center text-2xl shrink-0 shadow-lg">
+                            <i class="fas fa-wand-magic-sparkles"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-lg font-bold text-white">Next AI — সবার স্মার্ট লাইফ ও AI টুলকিট</h3>
+                                <span class="text-[10px] font-en font-bold bg-sky-500/20 text-sky-300 px-2 py-0.5 rounded-full">All-in-One</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                                লেখালেখি, ডিজাইন আইডিয়া, অনুবাদ, কনটেন্ট ক্রিয়েশন এবং দৈনন্দিন স্মার্ট কাজের জন্য বাংলা ও ইংরেজি সাপোর্টেড অল-ইন-ওয়ান AI টুলকিট।
+                            </p>
+                            <div class="mt-4 flex items-center gap-2.5">
+                                <button type="button" data-product="nextai" class="open-product-btn bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/30 text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer">
+                                    বিস্তারিত ফিচার দেখুন
+                                </button>
+                                <a href="https://wa.me/8801356520783?text=Next%20AI%20Smart%20Toolkit%20%E0%A6%8F%E0%A6%B0%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A7%87%E0%A6%B8%20%E0%A6%A8%E0%A6%BF%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
+                                    <i class="fab fa-whatsapp"></i> অ্যাক্সেস নিন
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-start gap-4 transition">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-600 text-white flex items-center justify-center text-2xl shrink-0 shadow-lg">
+                            <i class="fas fa-book-open-reader"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="font-en text-lg font-bold text-white">Nazimul AI Study Tutor</h3>
+                                <span class="text-[10px] font-en font-bold bg-purple-500/20 text-purple-300 px-2 py-0.5 rounded-full">EdTech AI</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                                শিক্ষার্থীদের পড়াশোনা, কঠিন বিষয় সহজভাবে বোঝা, নোট তৈরি এবং পরীক্ষার প্রস্তুতির জন্য ২৪/৭ পার্সোনাল AI স্টাডি অ্যাসিস্ট্যান্ট।
+                            </p>
+                            <div class="mt-4 flex items-center gap-2.5">
+                                <button type="button" data-product="tutor" class="open-product-btn bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-400/30 text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer">
+                                    বিস্তারিত ফিচার দেখুন
+                                </button>
+                                <a href="https://wa.me/8801356520783?text=Nazimul%20AI%20Study%20Tutor%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
+                                    <i class="fab fa-whatsapp"></i> ডেমো দেখুন
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-start gap-4 transition">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center text-2xl shrink-0 shadow-lg">
+                            <i class="fas fa-mosque"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-lg font-bold text-white">স্কুল ও মাদ্রাসা রেজাল্ট ও ম্যানেজমেন্ট সফটওয়্যার</h3>
+                                <span class="text-[10px] font-en font-bold bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full">Popular</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                                মোবাইল থেকেই অটোমেটিক গ্রেডিং (মুমতায, জায়্যিদ ও GPA), মেধাক্রম, ট্যাবুলেশন শীট এবং ব্যক্তিগত মার্কশিট প্রিন্ট ও প্রতিষ্ঠান পরিচালনার সফটওয়্যার।
+                            </p>
+                            <div class="mt-4 flex items-center gap-2.5">
+                                <button type="button" data-product="madrasah" class="open-product-btn bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer">
+                                    বিস্তারিত ফিচার দেখুন
+                                </button>
+                                <a href="https://wa.me/8801356520783?text=%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A7%81%E0%A6%B2%20%E0%A6%93%20%E0%A6%AE%E0%A6%BE%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B8%E0%A6%BE%20%E0%A6%AE%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%9C%E0%A6%AE%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A6%AB%E0%A6%9F%E0%A6%93%E0%A7%9F%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B0%20%E0%A6%A8%E0%A6%BF%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
+                                    <i class="fab fa-whatsapp"></i> অর্ডার করুন
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 4 -->
+                    <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-start gap-4 transition">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center text-2xl shrink-0 shadow-lg">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="font-en text-lg font-bold text-white">Multi-Channel AI Agent</h3>
+                                <span class="text-[10px] font-en font-bold bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full">FB + WA + Web</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                                ফেসবুক পেজ ইনবক্স/কমেন্ট, হোয়াটসঅ্যাপ এবং ওয়েবসাইটে একসাথে কাস্টমারদের প্রশ্নের উত্তর দেওয়া এবং অটোমেটিক অর্ডার নেওয়ার স্মার্ট AI এজেন্ট।
+                            </p>
+                            <div class="mt-4 flex items-center gap-2.5">
+                                <button type="button" data-product="agent" class="open-product-btn bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/30 text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer">
+                                    বিস্তারিত ফিচার দেখুন
+                                </button>
+                                <a href="https://wa.me/8801356520783?text=Multi-Channel%20AI%20Agent%20(Facebook%20%2B%20WhatsApp%20%2B%20Web)%20%E0%A6%B8%E0%A7%87%E0%A6%9F%E0%A6%86%E0%A6%AA%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
+                                    <i class="fab fa-whatsapp"></i> সেটআপ করুন
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. PRICING PACKAGES ==================== -->
+        <section id="packages" class="py-12 sm:py-16 px-4 border-t border-slate-800/70 bg-navy-900/35">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-en font-bold uppercase tracking-wider text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-full">Transparent Pricing</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-3">সাশ্রয়ী সার্ভিস প্যাকেজসমূহ</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-2">আপনার ব্যবসার আকার ও প্রয়োজন অনুযায়ী সেরা প্যাকেজটি বেছে নিয়ে সরাসরি WhatsApp-এ অর্ডার করুন</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+                    
+                    <!-- Tier 1: Starter -->
+                    <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold bg-sky-500/20 text-sky-300 px-3 py-1 rounded-full">স্টার্টার প্যাকেজ</span>
+                                <i class="fas fa-paper-plane text-sky-400 text-lg"></i>
+                            </div>
+                            <h3 class="font-en text-xl font-extrabold text-white">Starter AI &amp; Digital Package</h3>
+                            <div class="mt-4 pb-4 border-b border-slate-700/80 flex items-baseline gap-2">
+                                <span class="text-3xl font-extrabold text-white">৳১০,৯৯৯</span>
+                                <span class="font-en text-sm font-bold text-sky-400">/ $99 USD</span>
+                            </div>
+
+                            <ul class="mt-5 space-y-3 text-xs sm:text-sm text-slate-300">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fas fa-check-circle text-emerald-400 mt-0.5"></i>
+                                    <span>বেসিক AI অটো-রিপ্লাই এজেন্ট অথবা প্রফেশনাল পেজ সেটআপ</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fas fa-check-circle text-emerald-400 mt-0.5"></i>
+                                    <span>ব্র্যান্ড লোগো, ব্যানার ও সোশ্যাল মিডিয়া গ্রাফিক্স প্যাক</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fas fa-check-circle text-emerald-400 mt-0.5"></i>
+                                    <span>ডাইরেক্ট WhatsApp বিজনেস ইন্টিগ্রেশন</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fas fa-check-circle text-emerald-400 mt-0.5"></i>
+                                    <span>৭ দিনের ফ্রি টেকনিক্যাল সাপোর্ট ও গাইডলাইন</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <a href="https://wa.me/8801356520783?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20Starter%20AI%20%26%20Digital%20Package%20(%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%95%E0%A7%87%E0%A6%9C%20-%20%E0%A7%B3%E0%A7%A7%E0%A7%A6%2C%E0%A7%AF%E0%A7%AF%E0%A7%AF%20%2F%20%2499)%20%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="mt-6 w-full py-3.5 px-4 bg-navy-800 hover:bg-emerald-600 text-white border border-emerald-500/40 font-bold rounded-2xl flex items-center justify-center gap-2 transition">
+                            <i class="fab fa-whatsapp text-lg"></i>
+                            <span>অর্ডার করুন (WhatsApp)</span>
+                        </a>
+                    </div>
+
+                    <!-- Tier 2: Business Growth (Highlighted) -->
+                    <div class="relative bg-gradient-to-b from-navy-800 to-navy-900 border-2 border-sky-400 rounded-3xl p-6 flex flex-col justify-between shadow-2xl shadow-sky-500/15">
+                        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-sky-400 to-emerald-400 text-navy-950 text-xs font-extrabold px-4 py-1 rounded-full shadow-md">
+                            সবচেয়ে জনপ্রিয় (Best Value)
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between mb-3 mt-1">
+                                <span class="text-xs font-bold bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full">বিজনেস গ্রোথ</span>
+                                <i class="fas fa-crown text-amber-400 text-lg"></i>
+                            </div>
+                            <h3 class="font-en text-xl font-extrabold text-white">Business Growth Package</h3>
+                            <div class="mt-4 pb-4 border-b border-slate-700/80 flex items-baseline gap-2">
+                                <span class="text-3xl font-extrabold text-white">৳২৪,৯৯৯</span>
+                                <span class="font-en text-sm font-bold text-emerald-400">/ $220 USD</span>
+                            </div>
+
+                            <ul class="mt-5 space-y-3 text-xs sm:text-sm text-slate-200">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fas fa-check-circle text-sky-400 mt-0.5"></i>
+                                    <span>কাস্টম ওয়েবসাইট অথবা ওয়েব অ্যাপ্লিকেশন ডেভেলপমেন্ট</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fas fa-check-circle text-sky-400 mt-0.5"></i>
+                                    <span>মাল্টি-চ্যানেল AI অটোমেশন (Facebook + WhatsApp AI Agent)</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fas fa-check-circle text-sky-400 mt-0.5"></i>
+                                    <span>১টি হাই-কোয়ালিটি AI প্রমোশনাল বিজ্ঞাপন ভিডিও</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fas fa-check-circle text-sky-400 mt-0.5"></i>
+                                    <span>সম্পূর্ণ ব্র্যান্ডিং কিট ও ১ মাসের প্রিমিয়াম সাপোর্ট</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <a href="https://wa.me/8801356520783?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20Business%20Growth%20Package%20(%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A6%A8%E0%A7%87%E0%A6%B8%20%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%8B%E0%A6%A5%20-%20%E0%A7%B3%E0%A7%A8%E0%A7%AA%2C%E0%A7%AF%E0%A7%AF%E0%A7%AF%20%2F%20%24220)%20%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="mt-6 w-full py-3.5 px-4 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-bold rounded-2xl shadow-lg flex items-center justify-center gap-2 transition active:scale-95">
+                            <i class="fab fa-whatsapp text-lg"></i>
+                            <span>অর্ডার করুন (WhatsApp)</span>
+                        </a>
+                    </div>
+
+                    <!-- Tier 3: Enterprise -->
+                    <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold bg-amber-500/20 text-amber-300 px-3 py-1 rounded-full">কাস্টম এন্টারপ্রাইজ</span>
+                                <i class="fas fa-building text-amber-400 text-lg"></i>
+                            </div>
+                            <h3 class="font-en text-xl font-extrabold text-white">Enterprise Custom Solution</h3>
+                            <div class="mt-4 pb-4 border-b border-slate-700/80 flex items-baseline gap-2">
+                                <span class="text-2xl sm:text-3xl font-extrabold text-white">Custom Quote</span>
+                                <span class="text-xs text-slate-400">/ আলোচনা সাপেক্ষে</span>
+                            </div>
+
+                            <ul class="mt-5 space-y-3 text-xs sm:text-sm text-slate-300">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fas fa-check-circle text-amber-400 mt-0.5"></i>
+                                    <span>পূর্ণাঙ্গ ERP / স্কুল-মাদ্রাসা বা ই-কমার্স সফটওয়্যার সলিউশন</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fas fa-check-circle text-amber-400 mt-0.5"></i>
+                                    <span>কাস্টম ট্রেইনড অ্যাডভান্সড AI এজেন্ট ও API ইন্টিগ্রেশন</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fas fa-check-circle text-amber-400 mt-0.5"></i>
+                                    <span>মাসিক AI ভিডিও মার্কেটিং ও সোশ্যাল মিডিয়া পরিচালনা</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fas fa-check-circle text-amber-400 mt-0.5"></i>
+                                    <span>ডেডিকেটেড প্রজেক্ট ম্যানেজার ও অগ্রাধিকার সাপোর্ট</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <a href="https://wa.me/8801356520783?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20Enterprise%20Custom%20Solution%20(%E0%A6%95%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%AE%20%E0%A6%8F%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%87%E0%A6%9C)%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%95%E0%A7%87%E0%A6%9C%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%86%E0%A6%B2%E0%A7%8B%E0%A6%9A%E0%A6%A8%E0%A6%BE%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="mt-6 w-full py-3.5 px-4 bg-navy-800 hover:bg-emerald-600 text-white border border-emerald-500/40 font-bold rounded-2xl flex items-center justify-center gap-2 transition">
+                            <i class="fab fa-whatsapp text-lg"></i>
+                            <span>অর্ডার করুন (WhatsApp)</span>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. INTERACTIVE QUICK QUOTE / ORDER CALCULATOR ==================== -->
+        <section id="calculator" class="py-12 sm:py-16 px-4 border-t border-slate-800/70">
+            <div class="max-w-4xl mx-auto">
+                <div class="glass-card rounded-3xl p-5 sm:p-8 shadow-2xl">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-700/80 pb-4 mb-6">
+                        <div>
+                            <span class="text-xs font-bold text-sky-400 block">কাস্টম প্রাইস ক্যালকুলেটর</span>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-white">নিজেই নিজের সার্ভিস বাছাই করে অর্ডার পাঠান</h2>
+                        </div>
+                        <span class="text-xs bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-3 py-1.5 rounded-full font-bold w-max">
+                            সরাসরি WhatsApp-এ কোটেশন যাবে
+                        </span>
+                    </div>
+
+                    <!-- Selectable Service Checkboxes -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                        <label class="quote-option flex items-center justify-between bg-navy-950/80 hover:bg-navy-800/90 border border-slate-700/80 p-3.5 rounded-2xl cursor-pointer transition">
+                            <div class="flex items-center gap-3">
+                                <input type="checkbox" data-name="WhatsApp ও Facebook AI অটোমেশন এজেন্ট" data-bdt="6000" data-usd="55" class="quote-checkbox w-5 h-5 accent-sky-500 rounded cursor-pointer">
+                                <div>
+                                    <span class="block text-sm font-bold text-white">WhatsApp ও FB AI এজেন্ট</span>
+                                    <span class="text-[11px] text-slate-400">অটো রিপ্লাই ও অর্ডার বট</span>
+                                </div>
+                            </div>
+                            <span class="text-xs font-en font-bold text-sky-300">৳৬,০০০</span>
+                        </label>
+
+                        <label class="quote-option flex items-center justify-between bg-navy-950/80 hover:bg-navy-800/90 border border-slate-700/80 p-3.5 rounded-2xl cursor-pointer transition">
+                            <div class="flex items-center gap-3">
+                                <input type="checkbox" data-name="কাস্টম ওয়েবসাইট / ল্যান্ডিং পেজ" data-bdt="12000" data-usd="110" class="quote-checkbox w-5 h-5 accent-sky-500 rounded cursor-pointer">
+                                <div>
+                                    <span class="block text-sm font-bold text-white">কাস্টম ওয়েবসাইট ডেভেলপমেন্ট</span>
+                                    <span class="text-[11px] text-slate-400">রেসপন্সিভ ও আধুনিক ডিজাইন</span>
+                                </div>
+                            </div>
+                            <span class="text-xs font-en font-bold text-sky-300">৳১২,০০০</span>
+                        </label>
+
+                        <label class="quote-option flex items-center justify-between bg-navy-950/80 hover:bg-navy-800/90 border border-slate-700/80 p-3.5 rounded-2xl cursor-pointer transition">
+                            <div class="flex items-center gap-3">
+                                <input type="checkbox" data-name="স্কুল / মাদ্রাসা ম্যানেজমেন্ট সফটওয়্যার" data-bdt="15000" data-usd="135" class="quote-checkbox w-5 h-5 accent-sky-500 rounded cursor-pointer">
+                                <div>
+                                    <span class="block text-sm font-bold text-white">স্কুল / মাদ্রাসা সফটওয়্যার</span>
+                                    <span class="text-[11px] text-slate-400">রেজাল্ট শীট ও স্টুডেন্ট ম্যানেজমেন্ট</span>
+                                </div>
+                            </div>
+                            <span class="text-xs font-en font-bold text-sky-300">৳১৫,০০০</span>
+                        </label>
+
+                        <label class="quote-option flex items-center justify-between bg-navy-950/80 hover:bg-navy-800/90 border border-slate-700/80 p-3.5 rounded-2xl cursor-pointer transition">
+                            <div class="flex items-center gap-3">
+                                <input type="checkbox" data-name="AI প্রমোশনাল ভিডিও ও ভয়েসওভার" data-bdt="4500" data-usd="40" class="quote-checkbox w-5 h-5 accent-sky-500 rounded cursor-pointer">
+                                <div>
+                                    <span class="block text-sm font-bold text-white">AI প্রমোশনাল ভিডিও অ্যাড</span>
+                                    <span class="text-[11px] text-slate-400">AI প্রেজেন্টার ও ভয়েসওভার</span>
+                                </div>
+                            </div>
+                            <span class="text-xs font-en font-bold text-sky-300">৳৪,৫০০</span>
+                        </label>
+
+                        <label class="quote-option flex items-center justify-between bg-navy-950/80 hover:bg-navy-800/90 border border-slate-700/80 p-3.5 rounded-2xl cursor-pointer transition">
+                            <div class="flex items-center gap-3">
+                                <input type="checkbox" data-name="ব্র্যান্ডিং, লোগো ও গ্রাফিক্স প্যাক" data-bdt="3500" data-usd="32" class="quote-checkbox w-5 h-5 accent-sky-500 rounded cursor-pointer">
+                                <div>
+                                    <span class="block text-sm font-bold text-white">ব্র্যান্ডিং ও গ্রাফিক্স প্যাক</span>
+                                    <span class="text-[11px] text-slate-400">লোগো, ব্যানার ও থাম্বনেইল</span>
+                                </div>
+                            </div>
+                            <span class="text-xs font-en font-bold text-sky-300">৳৩,৫০০</span>
+                        </label>
+
+                        <label class="quote-option flex items-center justify-between bg-navy-950/80 hover:bg-navy-800/90 border border-slate-700/80 p-3.5 rounded-2xl cursor-pointer transition">
+                            <div class="flex items-center gap-3">
+                                <input type="checkbox" data-name="AI টুলস ও প্রম্পট ইঞ্জিনিয়ারিং কোর্স" data-bdt="2500" data-usd="25" class="quote-checkbox w-5 h-5 accent-sky-500 rounded cursor-pointer">
+                                <div>
+                                    <span class="block text-sm font-bold text-white">AI ট্রেনিং ও কোর্স</span>
+                                    <span class="text-[11px] text-slate-400">প্রফেশনাল AI স্কিল ডেভেলপমেন্ট</span>
+                                </div>
+                            </div>
+                            <span class="text-xs font-en font-bold text-sky-300">৳২,৫০০</span>
+                        </label>
+                    </div>
+
+                    <!-- Client Details & Total Summary -->
+                    <div class="bg-navy-950/90 border border-slate-700/80 rounded-2xl p-4 sm:p-5 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1">আপনার নাম</label>
+                                <input type="text" id="quote-client-name" placeholder="যেমন: আব্দুল্লাহ আল মামুন" class="w-full px-3.5 py-2.5 bg-navy-900 border border-slate-700 rounded-xl text-sm text-white outline-none focus:border-sky-400">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1">প্রতিষ্ঠান / ব্যবসার নাম</label>
+                                <input type="text" id="quote-business-name" placeholder="যেমন: দারুল উলুম মাদ্রাসা / ফ্যাশন হাউজ" class="w-full px-3.5 py-2.5 bg-navy-900 border border-slate-700 rounded-xl text-sm text-white outline-none focus:border-sky-400">
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-slate-800">
+                            <div>
+                                <span class="text-xs text-slate-400 block">আনুমানিক সর্বমোট খরচ (Estimated Total):</span>
+                                <div class="flex items-baseline gap-2 mt-0.5">
+                                    <span id="quote-total-bdt" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">৳০</span>
+                                    <span id="quote-total-usd" class="font-en text-sm font-bold text-sky-400">($0 USD)</span>
+                                </div>
+                            </div>
+
+                            <button type="button" id="btn-send-wa-quote" class="w-full sm:w-auto bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg flex items-center justify-center gap-2 transition cursor-pointer active:scale-95">
+                                <i class="fab fa-whatsapp text-xl"></i>
+                                <span>WhatsApp-এ অর্ডার পাঠান</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== 6. CONTACT & SOCIAL LINKS FOOTER ==================== -->
+    <footer id="contact" class="bg-navy-950 border-t border-slate-800 pt-10 pb-8 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800/80">
+                
+                <!-- Brand Info -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-400 flex items-center justify-center text-lg">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-en font-extrabold text-lg text-white leading-none">Next AI Solution Limited</h3>
+                            <span class="text-xs text-slate-400">নেক্সট এআই সলিউশন লিমিটেড</span>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        আধুনিক AI অটোমেশন, সফটওয়্যার ডেভেলপমেন্ট এবং ডিজিটাল সলিউশনের মাধ্যমে বাংলাদেশের ব্যবসা ও শিক্ষা প্রতিষ্ঠানগুলোকে স্মার্ট করে গড়ে তুলতে আমরা প্রতিশ্রুতিবদ্ধ।
+                    </p>
+                    <div class="text-xs text-slate-300 flex items-center gap-2">
+                        <i class="fas fa-location-dot text-sky-400"></i>
+                        <span>Location: Bangladesh (বাংলাদেশ)</span>
+                    </div>
+                </div>
+
+                <!-- Direct Contact Card -->
+                <div class="space-y-3">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider">সরাসরি যোগাযোগ করুন</h4>
+                    <div class="bg-navy-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[11px] text-slate-400 block">Phone / WhatsApp Hotline:</span>
+                                <span class="font-en font-extrabold text-base sm:text-lg text-white">+880 1356-520783</span>
+                            </div>
+                            <button type="button" class="copy-phone-btn bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/30 text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer">
+                                <i class="fas fa-copy mr-1"></i> কপি নম্বর
+                            </button>
+                        </div>
+                        <a href="https://wa.me/8801356520783?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20Next%20AI%20Solution%20Limited%20%E0%A6%8F%E0%A6%B0%20%E0%A6%B8%E0%A6%BE%E0%A6%A5%E0%A7%87%20%E0%A6%AF%E0%A7%8B%E0%A6%97%E0%A6%BE%E0%A6%AF%E0%A7%8B%E0%A6%97%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-2 transition">
+                            <i class="fab fa-whatsapp text-base"></i>
+                            <span>Direct WhatsApp Message</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Social Channels -->
+                <div class="space-y-3">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider">আমাদের অফিসিয়াল চ্যানেলসমূহ</h4>
+                    <div class="space-y-2.5">
+                        <a href="https://www.facebook.com/profile.php?id=61587870832911&mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-navy-900 hover:bg-navy-800 border border-slate-800 hover:border-blue-500/40 p-3.5 rounded-2xl transition group">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center text-lg">
+                                    <i class="fab fa-facebook-f"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-sm font-bold text-white group-hover:text-blue-400 transition">Official Facebook Page</span>
+                                    <span class="text-[11px] text-slate-400">Next AI Solution Limited</span>
+                                </div>
+                            </div>
+                            <i class="fas fa-arrow-up-right-from-square text-xs text-slate-500 group-hover:text-blue-400"></i>
+                        </a>
+
+                        <a href="https://www.youtube.com/@VoiceOfNazimul" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-navy-900 hover:bg-navy-800 border border-slate-800 hover:border-red-500/40 p-3.5 rounded-2xl transition group">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-red-600/20 text-red-400 flex items-center justify-center text-lg">
+                                    <i class="fab fa-youtube"></i>
+                                </div>
+                                <div>
+                                    <span class="font-en block text-sm font-bold text-white group-hover:text-red-400 transition">Voice Of Nazimul</span>
+                                    <span class="text-[11px] text-slate-400">Official YouTube Channel</span>
+                                </div>
+                            </div>
+                            <i class="fas fa-arrow-up-right-from-square text-xs text-slate-500 group-hover:text-red-400"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Copyright & Founder Credit -->
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400 text-center">
+                <p>&copy; ২০২৬ <strong class="text-white font-en">Next AI Solution Limited</strong> (নেক্সট এআই সলিউশন লিমিটেড). সর্বস্বত্ব সংরক্ষিত।</p>
+                <p>Founded &amp; Operated by <strong class="text-sky-400 font-en">H.M Nazimul Islam</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+    <script>
+        (function() {
+            const PHONE_NUMBER = '01356520783';
+            const WA_BASE = 'https://wa.me/8801356520783';
+            const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+
+            function toBnNumber(num) {
+                return Number(num).toLocaleString('en-US').replace(/\d/g, d => bnDigits[d]);
+            }
+
+            // Custom Toast Notification
+            let toastTimer = null;
+            function showToast(msg) {
+                const box = document.getElementById('toast-box');
+                const text = document.getElementById('toast-text');
+                text.textContent = msg;
+                box.classList.remove('opacity-0', 'pointer-events-none');
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    box.classList.add('opacity-0', 'pointer-events-none');
+                }, 2600);
+            }
+
+            // Copy Phone Number (iFrame-safe execCommand fallback)
+            function copyPhoneNumber() {
+                const tempInput = document.createElement('input');
+                tempInput.value = PHONE_NUMBER;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                tempInput.setSelectionRange(0, 99999);
+                try {
+                    document.execCommand('copy');
+                    showToast('নম্বর কপি হয়েছে: ' + PHONE_NUMBER);
+                } catch (err) {
+                    showToast('নম্বর: ' + PHONE_NUMBER);
+                }
+                document.body.removeChild(tempInput);
+            }
+
+            document.querySelectorAll('.copy-phone-btn').forEach(btn => {
+                btn.addEventListener('click', copyPhoneNumber);
+            });
+
+            // Service Category Filter
+            const filterBtns = document.querySelectorAll('.service-filter-btn');
+            const serviceCards = document.querySelectorAll('.service-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.getAttribute('data-filter');
+
+                    filterBtns.forEach(b => {
+                        b.className = 'service-filter-btn bg-navy-800 hover:bg-navy-700 text-slate-300 border border-slate-700 font-bold text-xs sm:text-sm px-4 py-2 rounded-full transition cursor-pointer';
+                    });
+                    btn.className = 'service-filter-btn bg-sky-500 text-navy-950 font-bold text-xs sm:text-sm px-4 py-2 rounded-full transition cursor-pointer';
+
+                    serviceCards.forEach(card => {
+                        const cat = card.getAttribute('data-cat');
+                        if (filter === 'all' || cat === filter) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // Product Detail Modal Data & Logic
+            const PRODUCTS_DATA = {
+                nextai: {
+                    icon: 'fa-wand-magic-sparkles',
+                    title: 'Next AI — সবার স্মার্ট লাইফ ও AI টুলকিট',
+                    subtitle: 'All-in-One Smart AI Toolkit',
+                    desc: 'দৈনন্দিন লেখালেখি, ইমেইল, সোশ্যাল মিডিয়া পোস্ট, ছবি তৈরির প্রম্পট এবং ব্যবসায়িক পরিকল্পনা তৈরির জন্য একটি পূর্ণাঙ্গ বাংলা ও ইংরেজি AI প্ল্যাটফর্ম।',
+                    features: [
+                        'বাংলা ও ইংরেজিতে নির্ভুল কনটেন্ট ও কপি রাইটিং',
+                        'ব্যবসা, শিক্ষা ও ফ্রিল্যান্সিংয়ের জন্য রেডিমেড AI প্রম্পট',
+                        'মোবাইল ও কম্পিউটার থেকে সহজ ব্যবহারযোগ্য ইন্টারফেস'
+                    ],
+                    waText: 'আসসালামু আলাইকুম, আমি "Next AI — সবার স্মার্ট লাইফ ও AI টুলকিট" সম্পর্কে জানতে ও অ্যাক্সেস নিতে চাই।'
+                },
+                tutor: {
+                    icon: 'fa-book-open-reader',
+                    title: 'Nazimul AI Study Tutor',
+                    subtitle: 'AI-Powered Educational Assistant',
+                    desc: 'স্কুল, কলেজ, মাদ্রাসা ও বিশ্ববিদ্যালয়ের শিক্ষার্থীদের যেকোনো কঠিন বিষয় সহজ ভাষায় বুঝিয়ে দেওয়া এবং পরীক্ষার প্রস্তুতির স্মার্ট AI শিক্ষক।',
+                    features: [
+                        'যেকোনো অধ্যায়ের সহজ সারসংক্ষেপ ও প্রশ্নোত্তর তৈরি',
+                        'গণিত, ইংরেজি, বিজ্ঞান ও ইসলামি শিক্ষার ধাপে ধাপে সমাধান',
+                        '২৪ ঘণ্টা পার্সোনাল স্টাডি গাইডলাইন সাপোর্ট'
+                    ],
+                    waText: 'আসসালামু আলাইকুম, আমি "Nazimul AI Study Tutor" সম্পর্কে বিস্তারিত জানতে চাই।'
+                },
+                madrasah: {
+                    icon: 'fa-mosque',
+                    title: 'স্কুল ও মাদ্রাসা রেজাল্ট ও ম্যানেজমেন্ট সফটওয়্যার',
+                    subtitle: 'Complete Institution & Result Automation',
+                    desc: 'কম্পিউটার বা এক্সেল ছাড়াই মোবাইল দিয়ে মিনিটের মধ্যে মাদ্রাসা বিভাগ (মুমতায, জায়্যিদ) ও GPA ভিত্তিক রেজাল্ট শীট এবং মার্কশিট তৈরির সফটওয়্যার।',
+                    features: [
+                        'অটোমেটিক মোট নম্বর, গড়, বিভাগ, GPA ও মেধাক্রম নির্ণয়',
+                        'A4 সাইজের প্রিন্ট-রেডি ট্যাবুলেশন শীট ও ব্যক্তিগত মার্কশিট',
+                        'মাদ্রাসার লোগো ও আরবি বিসমিল্লাহসহ কাস্টম ফরম্যাট'
+                    ],
+                    waText: 'আসসালামু আলাইকুম, আমি আমাদের প্রতিষ্ঠানের জন্য "স্কুল ও মাদ্রাসা রেজাল্ট ও ম্যানেজমেন্ট সফটওয়্যার" নিতে আগ্রহী।'
+                },
+                agent: {
+                    icon: 'fa-comments',
+                    title: 'Multi-Channel AI Agent (FB + WA + Web)',
+                    subtitle: '24/7 Automated Sales & Support Agent',
+                    desc: 'আপনার ব্যবসার ফেসবুক পেজ, হোয়াটসঅ্যাপ এবং ওয়েবসাইটে কাস্টমার মেসেজ দেওয়া মাত্রই মানুষের মতো স্বাভাবিকভাবে উত্তর দিয়ে অর্ডার কনফার্ম করবে।',
+                    features: [
+                        'Facebook Messenger, Comment, WhatsApp ও Web একসাথে কানেক্টেড',
+                        'আপনার পণ্যের দাম, ছবি ও তথ্য অনুযায়ী কাস্টম ট্রেইন্ড AI',
+                        'রাত-দিন ২৪ ঘণ্টা কাস্টমার সাপোর্ট ও লিড কালেকশন'
+                    ],
+                    waText: 'আসসালামু আলাইকুম, আমি আমার ব্যবসার জন্য "Multi-Channel AI Agent (Facebook + WhatsApp + Web)" সেটআপ করতে চাই।'
+                }
+            };
+
+            const detailModal = document.getElementById('detail-modal');
+            document.querySelectorAll('.open-product-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const key = btn.getAttribute('data-product');
+                    const item = PRODUCTS_DATA[key];
+                    if (!item) return;
+
+                    document.getElementById('modal-icon-box').innerHTML = `<i class="fas ${item.icon}"></i>`;
+                    document.getElementById('modal-title').textContent = item.title;
+                    document.getElementById('modal-subtitle').textContent = item.subtitle;
+                    document.getElementById('modal-desc').textContent = item.desc;
+
+                    const featList = document.getElementById('modal-features');
+                    featList.innerHTML = item.features.map(f => `<li class="flex items-start gap-2"><i class="fas fa-check text-emerald-400 mt-0.5"></i><span>${f}</span></li>`).join('');
+
+                    document.getElementById('modal-wa-link').href = `${WA_BASE}?text=${encodeURIComponent(item.waText)}`;
+
+                    detailModal.classList.remove('hidden');
+                    detailModal.classList.add('flex');
+                });
+            });
+
+            document.getElementById('close-detail-modal').addEventListener('click', () => {
+                detailModal.classList.add('hidden');
+                detailModal.classList.remove('flex');
+            });
+
+            detailModal.addEventListener('click', e => {
+                if (e.target === detailModal) {
+                    detailModal.classList.add('hidden');
+                    detailModal.classList.remove('flex');
+                }
+            });
+
+            // Quick Quote Calculator
+            const quoteCheckboxes = document.querySelectorAll('.quote-checkbox');
+            function updateQuoteTotal() {
+                let totalBdt = 0;
+                let totalUsd = 0;
+
+                quoteCheckboxes.forEach(cb => {
+                    const parent = cb.closest('.quote-option');
+                    if (cb.checked) {
+                        totalBdt += Number(cb.getAttribute('data-bdt')) || 0;
+                        totalUsd += Number(cb.getAttribute('data-usd')) || 0;
+                        parent.classList.add('border-sky-400', 'bg-navy-800');
+                    } else {
+                        parent.classList.remove('border-sky-400', 'bg-navy-800');
+                    }
+                });
+
+                document.getElementById('quote-total-bdt').textContent = '৳' + toBnNumber(totalBdt);
+                document.getElementById('quote-total-usd').textContent = `($${totalUsd} USD)`;
+            }
+
+            quoteCheckboxes.forEach(cb => {
+                cb.addEventListener('change', updateQuoteTotal);
+            });
+
+            document.getElementById('btn-send-wa-quote').addEventListener('click', () => {
+                const selected = [];
+                let totalBdt = 0;
+                let totalUsd = 0;
+
+                quoteCheckboxes.forEach(cb => {
+                    if (cb.checked) {
+                        selected.push(cb.getAttribute('data-name'));
+                        totalBdt += Number(cb.getAttribute('data-bdt')) || 0;
+                        totalUsd += Number(cb.getAttribute('data-usd')) || 0;
+                    }
+                });
+
+                if (selected.length === 0) {
+                    showToast('অনুগ্রহ করে কমপক্ষে ১টি সার্ভিস সিলেক্ট করুন!');
+                    return;
+                }
+
+                const clientName = document.getElementById('quote-client-name').value.trim() || 'সম্মানিত ক্লায়েন্ট';
+                const businessName = document.getElementById('quote-business-name').value.trim() || 'উল্লেখ করা হয়নি';
+
+                const message =
+`আসসালামু আলাইকুম Next AI Solution Limited,
+আমি নিচের সার্ভিসগুলোর জন্য অর্ডার/কোটেশন নিতে আগ্রহী:
+
+👤 নাম: ${clientName}
+🏢 প্রতিষ্ঠান: ${businessName}
+
+✅ নির্বাচিত সার্ভিসসমূহ:
+${selected.map((s, i) => `${i + 1}. ${s}`).join('\n')}
+
+💰 আনুমানিক বাজেট: ৳${totalBdt.toLocaleString('en-US')} ($${totalUsd} USD)`;
+
+                const waUrl = `${WA_BASE}?text=${encodeURIComponent(message)}`;
+                window.open(waUrl, '_blank', 'noopener,noreferrer');
+            });
+        })();
+    </script>
+</body>
+</html>
